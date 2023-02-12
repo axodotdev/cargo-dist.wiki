@@ -5,7 +5,7 @@ One of the highest impact things cargo-dist can do is help users optimize the cr
 * Inspection (gdb, lldb, rr, windbg, ...)
 * Profiling (perf, instruments, ...)
 
-All of these things have wildly different tools/implementations but they're all driven by the same kinds of metadata, variously referred to as "debuginfo", "symbols", or "sourcemaps". This info is stored in the final binary (.exe, .dll, ...), intermediate build files (.o, .a, .rlib, ...), and/or dedicated symbol files (.pdb, .dSYM, .dwo/.dwp, .sym, ...).
+All of these things have wildly different tools/implementations but they're all driven by the same kinds of metadata, variously referred to as "debuginfo", "symbols", or "sourcemaps". This info is stored in the final binary (.exe, .dll, ...), intermediate build files (.o, .a, .rlib, ...), and/or dedicated symbol files (.pdb, .dSYM, .dwo/.dwp, .map, .sym, ...).
 
 Storing info in the binary is really great for making debugging simple and reliable, and even enables the binary to introspect its own execution. This is in fact mandatory for the normal behaviour of unwinding/backtraces (panics). It however has three downsides:
 
@@ -25,8 +25,8 @@ I think on balance the practical solution (if you're not hardcore about binary s
 
 Basically anything! Binaries are generally container formats (ELF, Mach-O, PE32+) with some kind of index pointing to arbitrary sections (often DWARF). This means you can generally come up with your own custom sections and shove them in there and anyone who doesn't know about it can ignore it. People come up with custom instrumentation schemes that require custom metadata all the time. Even the "standard" formats are adding "official" sections/features all the time. That said, there's two really big and important categories:
 
-* Unwind Tables
-* Source Info
+* Unwind Tables (usually always in the binary, often regarded as distinctive from "debuginfo" or "symbols")
+* Source Info (people usually just call this "debuginfo" or "symbols")
 
 These are generally [enormous (compressed) tables that map every address in the binary to facts about that address](https://faultlore.com/blah/compact-unwinding/). 
 
@@ -44,7 +44,7 @@ You might be thinking "hey aren't these ambiguous in a fully optimized binary?" 
 
 One of the nastiest optimizations for debugging is actually *inlining*. Suddenly, one byte in the program is Genuinely Inside 7 Functions At Once. You *can* track this info -- there's tables for inlinee-info -- but empirically those are some of the most enormous tables to store, and as such are some of the easiest to put on the cutting room floor. Major tools like breakpad were discarding this info until about 2021. When we deployed them our symbol files got bigger by an order of magnitude!
 
-A "balanced" amount of information to include in a binary would be unwind tables and function names.
+A "balanced" amount of information to include in a binary would be unwind tables and function names. I believe this is the default on windows and macos even for optimized binaries with panic=abort, while linux opts for [more brutal defaults](https://github.com/rust-lang/rust/issues/94815).
 
 
 # How Do I Get Debuginfo To The Right Files?
@@ -84,6 +84,7 @@ Symbol Files:
 * pdb (Windows)
 * dSYM (Apple)
 * dwo/dwp (Linux)
+* map (WASM/JS)
 * that anti-binary thing you get from stripping a Linux binary?
 * [Breakpad Symbol Files][sym-files] (Universal but not supported by most things)
 
@@ -96,13 +97,13 @@ Symbol Files:
 ## Windows Tools
 
 * debugger (windbg, visual studio)
-* profiler (?)
+* profiler ([wpa][wpa-profiler])
 * crashes (minidumps, breakpad-minidumps)
 
 
 ## Linux Tools
 
-* debugger (gdb, lldb)
+* debugger (gdb, lldb, rr)
 * profiler (perf, samply)
 * crashes (coredumps?, breakpad-minidumps)
 
@@ -117,3 +118,4 @@ Symbol Files:
 [dump_syms]: https://github.com/mozilla/dump_syms
 [lipo]: https://ss64.com/osx/lipo.html
 [sym-files]: https://chromium.googlesource.com/breakpad/breakpad/+/master/docs/symbol_files.md
+[wpa-profiler]: https://github.com/rust-lang/rust/issues/94815
