@@ -45,3 +45,75 @@ You might be thinking "hey aren't these ambiguous in a fully optimized binary?" 
 One of the nastiest optimizations for debugging is actually *inlining*. Suddenly, one byte in the program is Genuinely Inside 7 Functions At Once. You *can* track this info -- there's tables for inlinee-info -- but empirically those are some of the most enormous tables to store, and as such are some of the easiest to put on the cutting room floor. Major tools like breakpad were discarding this info until about 2021. When we deployed them our symbol files got bigger by an order of magnitude!
 
 A "balanced" amount of information to include in a binary would be unwind tables and function names.
+
+
+# How Do I Get Debuginfo To The Right Files?
+
+> TODO: flesh this out
+
+* cargo profiles (debug=2, split-debuginfo, panic=abort, strip, ...)
+* rustc flags
+* tools (strip, [lipo][], [dump_syms][]..)
+* fuckin'... linker scripts..?
+
+
+
+# How Do I Inspect Debuginfo?
+
+> TODO: flesh this out
+
+* dwarfdump
+* [dump_syms][]
+* lldb, gdb, windbg, ...
+
+
+
+# What Are The Formats?
+
+> TODO: flesh this out
+
+General Formats:
+
+* PE32+ (Windows)
+* ELF (Linux)
+* DWARF (Linux/Apple)
+* Mach-O (Apple)
+
+Symbol Files:
+
+* pdb (Windows)
+* dSYM (Apple)
+* dwo/dwp (Linux)
+* that anti-binary thing you get from stripping a Linux binary?
+* [Breakpad Symbol Files][sym-files] (Universal but not supported by most things)
+
+
+
+# What Debugging Tools Are There?
+
+> TODO: flesh this out
+
+## Windows Tools
+
+* debugger (windbg, visual studio)
+* profiler (?)
+* crashes (minidumps, breakpad-minidumps)
+
+
+## Linux Tools
+
+* debugger (gdb, lldb)
+* profiler (perf, samply)
+* crashes (coredumps?, breakpad-minidumps)
+
+
+## macOS Tools
+
+* debugger (lldb, xcode)
+* profiler (instruments, samply)
+* crashes (?, breakpad-minidumps)
+
+
+[dump_syms]: https://github.com/mozilla/dump_syms
+[lipo]: https://ss64.com/osx/lipo.html
+[sym-files]: https://chromium.googlesource.com/breakpad/breakpad/+/master/docs/symbol_files.md
