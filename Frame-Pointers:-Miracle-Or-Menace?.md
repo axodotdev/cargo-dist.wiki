@@ -68,8 +68,16 @@ This is supposed to be a lightweight approach that doesn't interfere too much wi
 
 But with frame pointers enabled, the kind of minimal backtraces that profilers need to do (essentially computing the instruction pointer for every function on the stack), it's just reliably chasing a small linked list stored entirely on the stack. This makes it the profiler more reliable and responsive, and also interferes with the measurement a lot less. If you make all the profiling tools better, the couple % of perf you sacrifice will probably get paid off very quickly by your engineers finding big performance wins! Your users might even do the profiling for you!
 
-I don't have a good segue to bring this up but [FrameHop is also a really cool Rust-based backtracer-for-profilers][framehop] that does a bunch of fancy stuff to basically JIT unwind tables to optimize the execution of [samply, the Rust-based sampling profiler][samply]. The author still really wants you to enable frame pointers, they championed Firefox enabling them!
+I don't have a good segue to bring this up but [FrameHop is also a really cool Rust-based backtracer-for-profilers][framehop] that does a bunch of fancy stuff to basically JIT unwind tables to optimize the execution of [samply, the Rust-based sampling profiler][samply]. Possibly this makes frame pointers less important.
 
+
+# Limitations of Frame Pointers
+
+> TODO: flesh this out
+
+* We still want to not-push callee-saved registers we don't need to, so "full" unwinding still needs tables to recover those
+* On ARM64, leaf functions can still have inconsistent frame pointers, resulting in skipping over the second frame in the stack (but resuming normally on the third)
+* Similar frame skipping can happen if you hit the right part of a function prologue/epilogue where the frame pointer hasn't been swapped yet
 
 
 # How To Enable Frame Pointers (And Challenges)
