@@ -78,7 +78,7 @@ For Rust, the flag of interest is [-Cforce-frame-pointers=yes](https://doc.rust-
 
 I believe this should just be enabled by default on Apple ARM64 platforms because [it's required by the platform ABI, except in leaf functions](https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms).
 
-Unfortunately, [enabling the flag on Windows is useless](https://github.com/rust-lang/rust/issues/82333) because Rust matches the behaviour of Microsoft's toolchain, and [Microsoft's behaviour for frame pointers is useless for unwinding](https://learn.microsoft.com/en-us/cpp/build/prolog-and-epilog?view=msvc-170). Essentially they defined frame pointers to point "somewhere in the middle of the stackframe" so that it could be used to make binaries smaller, because it would make the average (signed) offset to locals smaller (which has weird implications since many cpu instructions can encode small immediates directly).
+Unfortunately, [enabling the flag on Windows isn't helpful (or harmful)](https://github.com/rust-lang/rust/issues/82333) because Rust matches the behaviour of Microsoft's toolchain, and [Microsoft's behaviour for frame pointers is useless for unwinding](https://learn.microsoft.com/en-us/cpp/build/prolog-and-epilog?view=msvc-170). Essentially they defined frame pointers to point "somewhere in the middle of the stackframe" so that it could be used to make binaries smaller, because it would make the average (signed) offset to locals smaller (which has weird implications since many cpu instructions can encode small immediates directly).
 
 I don't know if there's a world where Microsoft fixes this, or if ARM64 Windows fixes this, but, I wish it was fixed!
 
