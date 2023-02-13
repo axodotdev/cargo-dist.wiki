@@ -62,7 +62,7 @@ More seriously, there's four major arguments for frame pointers:
 * It makes unwinding, and especially backtraces way faster.
 * The runtime cost of frame pointers on modern 64-bit systems with way more registers and more optimized cores is now negligible!
 
-In fact, in the last few years Firefox made a big push to enable frame pointers everywhere it could... because the *performance* team wanted it! You see, there *is* one situation where backtraces are absolutely on the hot path: sampling profilers! I believe all the major profilers are based on sampling, which is basically constantly taking backtraces of the program being profiled to determine where it's spendings its time (on average).
+In fact, in the last few years Firefox made a big push to enable frame pointers everywhere it could... because the *performance* team wanted it! You see, there *is* one situation where backtraces are absolutely on the hot path: sampling profilers! Most major profilers are based on sampling, which is basically constantly taking backtraces of the program being profiled to determine where it's spending its time (on average).
 
 This is supposed to be a lightweight approach that doesn't interfere too much with the program's performance characteristics, except... it's extremely heavyweight and slow, because unwinding is that pessimized. Also it can produce wrong results in all the places the unwind tables are wrong, because the profiler needs to take backtraces even in places where the actual program would "never" unwind! I believe there was infamously a profiler that managed to significantly optimize its execution by... just copying the entire stack every time it took a sample so it could do the unwinding offline! Yikes!
 
