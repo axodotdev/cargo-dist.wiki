@@ -68,7 +68,7 @@ This is supposed to be a lightweight approach that doesn't interfere too much wi
 
 But with frame pointers enabled, the kind of minimal backtraces that profilers need to do (essentially computing the instruction pointer for every function on the stack), it's just reliably chasing a small linked list stored entirely on the stack. This makes it the profiler more reliable and responsive, and also interferes with the measurement a lot less. If you make all the profiling tools better, the couple % of perf you sacrifice will probably get paid off very quickly by your engineers finding big performance wins! Your users might even do the profiling for you!
 
-I don't have a good segue to bring this up but [FrameHop is also a really cool Rust-based backtracer-for-profilers][] that does a bunch of fancy stuff to basically JIT unwind tables to optimize the execution of [samply, the Rust-based sampling profiler][]. The author still really wants you to enable frame pointers, they championed Firefox enabling them!
+I don't have a good segue to bring this up but [FrameHop is also a really cool Rust-based backtracer-for-profilers][framehop] that does a bunch of fancy stuff to basically JIT unwind tables to optimize the execution of [samply, the Rust-based sampling profiler][samply]. The author still really wants you to enable frame pointers, they championed Firefox enabling them!
 
 
 
