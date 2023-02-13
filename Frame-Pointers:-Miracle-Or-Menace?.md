@@ -68,6 +68,8 @@ This is supposed to be a lightweight approach that doesn't interfere too much wi
 
 But with frame pointers enabled, the kind of minimal backtraces that profilers need to do (essentially computing the instruction pointer for every function on the stack), it's just reliably chasing a small linked list stored entirely on the stack. This makes it the profiler more reliable and responsive, and also interferes with the measurement a lot less. If you make all the profiling tools better, the couple % of perf you sacrifice will probably get paid off very quickly by your engineers finding big performance wins! Your users might even do the profiling for you!
 
+I don't have a good segue to bring this up but [FrameHop is also a really cool Rust-based backtracer-for-profilers][] that does a bunch of fancy stuff to basically JIT unwind tables to optimize the execution of [samply, the Rust-based sampling profiler][]. The author still really wants you to enable frame pointers, they championed Firefox enabling them!
+
 
 
 # How To Enable Frame Pointers (And Challenges)
@@ -80,7 +82,9 @@ Unfortunately, [enabling the flag on Windows is useless](https://github.com/rust
 
 I don't know if there's a world where Microsoft fixes this, or if ARM64 Windows fixes this, but, I wish it was fixed!
 
-
+Also note that frame pointers working reasonably in some sense requires every part of your program, including native system DLLs, to cooperate! That said even if you need to go to the unwind tables to confirm each function is using frame pointers, that's still more reliable and efficient than more complicated unwinding instructions!
 
 
 [link register]: https://en.wikipedia.org/wiki/Link_register
+[framehop]: https://github.com/mstange/framehop/
+[samply]: https://github.com/mstange/samply
