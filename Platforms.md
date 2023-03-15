@@ -4,9 +4,9 @@ A "target triple" is a quadruple of the form `CPU-VENDOR-OS(-ABI)`, such as "aar
 
 Hardware:
 
-* i686 is 32-bit x86
-* x86_64 is 64-bit x86
-* aarch64 is 64-bit ARM
+* i686 is "32-bit x86"
+* x86_64 is "64-bit x86"
+* aarch64 is "64-bit ARM"
 
 (More accursed souls may also care about "powerpc", "powerpc64", "mips", "mips64", "arm", "armv7", "riscv64gc"...)
 
