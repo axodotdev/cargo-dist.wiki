@@ -103,15 +103,21 @@ Examples:
 
 ## definitely nearby-runnable
 
-* x86_64-pc-windows-msvc on aarch64-pc-windows-msvc (claimed, windows apparently has its own kind of rosetta2)
 * i686-pc-windows-msvc on x86_64-pc-windows-msvc (claimed, this working is like The Point Of x64)
+* x86_64-pc-windows-msvc on aarch64-pc-windows-msvc (claimed, windows apparently has its own kind of rosetta2)
+* i686-pc-windows-msvc on aarch64-pc-windows-msvc (claimed, windows apparently has its own kind of rosetta2)
 * x86_64-unknown-linux-musl on x86_64-unknown-linux-gnu (claimed, this working is like The Point Of musl)
 
 ## pseudo-nearby-runnable
 
-* x86_64-apple-darwin on aarch64-apple-darwin (tested, rosetta2)
+* x86_64-apple-darwin on aarch64-apple-darwin (tested, relies on rosetta2 being installed)
 
-Ok this one gets its own category because it's annoying. A fresh-out-of-the-box arm64 macbook ("apple silicon") does not have rosetta2 installed, but if you run "an x64 app" the OS will automatically install it. [*Unfortunately* this is not true for "an x64 **binary**"](https://github.com/cargo-bins/cargo-binstall/issues/857). I think it needs to specifically be a `.app` or something? There is ostensibly a way to detect if a machine has rosetta2 setup, so I guess we should add that to our installer logic. This is sad because it means nearby-runnable is not a static decision at build time, and instead requires additional install-time negotiation :(
+This one's annoying. A fresh-out-of-the-box arm64 macbook ("apple silicon") does not have rosetta2 installed, but if you run "an x64 app" the OS will automatically install it. [*Unfortunately* this is not true for "an x64 **binary**"](https://github.com/cargo-bins/cargo-binstall/issues/857). I think it needs to specifically be a `.app` or something? There is ostensibly a way to detect if a machine has rosetta2 setup, so I guess we should add that to our installer logic. This is sad because it means nearby-runnable is not a static decision at build time, and instead requires additional install-time negotiation :(
+
+* i686-apple-darwin on x86_64-apple-darwin ([reported](https://www.cnet.com/tech/services-and-software/macos-catalina-is-killing-off-32-bit-apps-heres-what-that-means-for-you/), depends on OS version)
+
+macOS Catalina (macOS 10.15, October 2019) dropped system support for 64-bit applications, and Apple is Very Good at getting people to update their OS. So by default you should just assume this doesn't work, but if you were really ambitious you could check at runtime for the OS version?
+
 
 ## maybe nearby-runnable
 
@@ -119,6 +125,5 @@ Ok this one gets its own category because it's annoying. A fresh-out-of-the-box 
 * i686-pc-windows-msvc on x86_64-pc-windows-gnu (certain, untested, needs 64-bit mingw)
 * i686-pc-windows-gnu on x86_64-pc-windows-gnu (certain, untested, needs 64-bit mingw)
 * i686-unknown-linux-gnu on x86_64-unknown-linux-gnu (probable, untested, needs 64-bit linux)
-* i686-apple-darwin on x86_64-apple-darwin (improbable, untested, needs 64-bit macos, pretty sure apple removed OS support for this..?)
-
+* thumbv7a-pc-windows-msvc on aarch64-pc-windows-msvc (claimed that "(32-bit) arm runs on arm64" but 32-bit arm is not a monolith so unclear what that implies)
 
