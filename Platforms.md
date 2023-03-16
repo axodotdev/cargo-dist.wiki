@@ -125,5 +125,4 @@ macOS Catalina (macOS 10.15, October 2019) dropped system support for 64-bit app
 * i686-pc-windows-msvc on x86_64-pc-windows-gnu (certain, untested, needs 64-bit mingw)
 * i686-pc-windows-gnu on x86_64-pc-windows-gnu (certain, untested, needs 64-bit mingw)
 * i686-unknown-linux-gnu on x86_64-unknown-linux-gnu (probable, untested, needs 64-bit linux)
-* thumbv7a-pc-windows-msvc on aarch64-pc-windows-msvc (claimed that "(32-bit) arm runs on arm64" but 32-bit arm is not a monolith so unclear what that implies)
 
