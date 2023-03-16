@@ -59,9 +59,7 @@ The following platforms **might** be defaulted in the future, pending further wo
 Examples:
 
 * x86_64-apple-darwin ("intel macOS") and aarch64-apple-darwin ("apple silicon") **are mutually nearby-buildable** (Apple makes cross-compilation between its platforms easy)
-* x86_64-apple-darwin ("intel macOS") **is nearby-runnable on** aarch64-apple-darwin ("apple silicon"), but not vice-versa 
-* i686-pc-windows-msvc ("32-bit windows") **is nearby-runnable on** x86_64-pc-windows-msvc ("64-bit windows"), but not vice-versa
-
+* i686-pc-windows-msvc ("32-bit windows") **is nearby-runnable on** x86_64-pc-windows-msvc ("64-bit windows"), but not vice-versa 
 
 
 
@@ -108,7 +106,9 @@ Examples:
 * i686-pc-windows-msvc on aarch64-pc-windows-msvc (claimed, windows apparently has its own kind of rosetta2)
 * x86_64-unknown-linux-musl on x86_64-unknown-linux-gnu (claimed, this working is like The Point Of musl)
 
-## pseudo-nearby-runnable
+## pseudo nearby-runnable
+
+These ones are "it's complicated"
 
 * x86_64-apple-darwin on aarch64-apple-darwin (tested, relies on rosetta2 being installed)
 
