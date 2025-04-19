@@ -14,5 +14,5 @@ check the release process on pull-requests
 
 ## CI pipeline for unit tests
 
-When a change is pushed to `main`, or PR is made targetting `main`, the `.github/workflows/rust.yml` pipeline will run.
+When a change is pushed to `main`, or PR is made targeting `main`, the `.github/workflows/rust.yml` pipeline will run.
 This simply runs the unit-tests.
